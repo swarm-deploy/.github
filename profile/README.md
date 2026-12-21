@@ -1,25 +1,44 @@
 # swarm-deploy
 
-**swarm-deploy** is an ecosystem of services and libraries that Docker Swarm has long been missing.
+**Keep Docker Swarm. Add the delivery and operations layer around it.**
 
-🌐 [swarm-deploy.dev](https://swarm-deploy.dev)
+swarm-deploy is an open-source ecosystem of focused, Swarm-native tools for
+delivering, operating, and observing services.
 
-## Deployment
+The main project keeps your cluster aligned with Git and gives operators one
+place to inspect deployments, drift, service state, infrastructure events, and
+runtime failures. Supporting components solve specific operational problems and
+can be adopted independently.
 
-- [**swarm-deploy**](https://github.com/swarm-deploy/swarm-deploy) — GitOps controller for Docker Swarm.
-- [**cloud-secrets**](https://github.com/swarm-deploy/cloud-secrets) — synchronizes secrets from external secret managers with Docker Swarm.
+[Website](https://swarm-deploy.dev) ·
+[Main project](https://github.com/swarm-deploy/swarm-deploy) ·
+[Configuration wizard](https://swarm-deploy.github.io/swarm-deploy/docs/configurator/) ·
+[Deployment examples](https://github.com/swarm-deploy/deploy-examples)
 
-## Integrations
+## Start here
 
-- [**init-jobs**](https://github.com/swarm-deploy/init-jobs) — ready-to-use init jobs for provisioning resources before service deployment.
+### [swarm-deploy](https://github.com/swarm-deploy/swarm-deploy)
 
-## Observability
+**Continuous delivery and operations for Docker Swarm.**
 
-- [**cloud-vector**](https://github.com/swarm-deploy/cloud-vector) — logging integration for Docker containers based on Vector.
-- [**node-agent**](https://github.com/swarm-deploy/node-agent) — agent for Docker Swarm nodes with cleanup and metrics collection.
-- [**downward**](https://github.com/swarm-deploy/downward) — metadata contract for Docker Swarm applications.
-- [**downward-otel**](https://github.com/swarm-deploy/downward-otel) — OpenTelemetry resource detector for Docker Swarm metadata.
+- Reconcile Compose stacks and managed networks from Git.
+- Detect drift, prune orphaned resources, and track every deployment.
+- Inspect services, tasks, dependencies, events, and cluster resources through
+  the web UI, API, and optional AI assistant.
 
-## Libraries & tooling
+[Explore the main project](https://github.com/swarm-deploy/swarm-deploy) or
+[run the basic example](https://github.com/swarm-deploy/deploy-examples/tree/main/01-basic).
 
-- [**dockertester**](https://github.com/swarm-deploy/dockertester) — Go library for testing Docker API integrations.
+## Ecosystem
+
+| Area | Projects | What they solve |
+| --- | --- | --- |
+| Delivery & desired state | [swarm-deploy](https://github.com/swarm-deploy/swarm-deploy), [manifest-repo](https://github.com/swarm-deploy/manifest-repo), [init-jobs](https://github.com/swarm-deploy/init-jobs), [cron-controller](https://github.com/swarm-deploy/cron-controller) | Reconcile desired state, publish manifests, and run initialization or scheduled work. |
+| Ingress | [ingress-gen](https://github.com/swarm-deploy/ingress-gen), [webroute](https://github.com/swarm-deploy/webroute) | Generate nginx configuration and resolve public HTTP routes from service metadata. |
+| Secrets & Docker API access | [cloud-secrets](https://github.com/swarm-deploy/cloud-secrets), [dockauthz](https://github.com/swarm-deploy/dockauthz) | Rotate external secrets and restrict Docker API mutations by client identity. |
+| Cluster observability | [node-agent](https://github.com/swarm-deploy/node-agent), [node-journal](https://github.com/swarm-deploy/node-journal), [cloud-vector](https://github.com/swarm-deploy/cloud-vector) | Collect node signals and Docker events, preserve operational history, and forward container logs. |
+| Application metadata | [downward](https://github.com/swarm-deploy/downward), [downward-otel](https://github.com/swarm-deploy/downward-otel) | Expose Swarm identity to applications and OpenTelemetry. |
+| Integrations & tooling | [assistant-telegram-bot](https://github.com/swarm-deploy/assistant-telegram-bot), [deploy-examples](https://github.com/swarm-deploy/deploy-examples), [dockertester](https://github.com/swarm-deploy/dockertester) | Bring the assistant into Telegram, explore runnable examples, and test Docker API integrations. |
+
+Start with [swarm-deploy](https://github.com/swarm-deploy/swarm-deploy), then
+adopt only the components your cluster needs.
